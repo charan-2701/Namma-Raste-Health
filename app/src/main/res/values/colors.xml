@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="colorPrimary">#1B6B3A</color>
+    <color name="colorPrimaryLight">#E8F5EE</color>
+    <color name="colorPrimaryDark">#144d2a</color>
+    <color name="colorSecondary">#E8A217</color>
+    <color name="colorSecondaryLight">#FEF3DC</color>
+    <color name="colorHealthGood">#1A7A3E</color>
+    <color name="colorHealthGoodLight">#E8F6EC</color>
+    <color name="colorHealthWarn">#E67E22</color>
+    <color name="colorHealthWarnLight">#FEF0E4</color>
+    <color name="colorHealthDanger">#C0392B</color>
+    <color name="colorHealthDangerLight">#FDEDEC</color>
+    <color name="colorSurface">#FFFFFF</color>
+    <color name="colorBackground">#F5F5F5</color>
+    <color name="colorOnPrimary">#FFFFFF</color>
+    <color name="colorTextPrimary">#1A1A1A</color>
+    <color name="colorTextSecondary">#666666</color>
+    <color name="colorBorder">#E0E0E0</color>
+</resources>
