@@ -41,7 +41,6 @@ class RoadsFragment : Fragment() {
         setupFilterChips()
         observeRoads()
 
-        // FAB → Add Road screen
         binding.fabAddRoad.setOnClickListener {
             findNavController().navigate(R.id.addRoadFragment)
         }
@@ -49,7 +48,6 @@ class RoadsFragment : Fragment() {
 
     private fun setupRecyclerView() {
         adapter = RoadAdapter { road ->
-            // Navigate to detail screen, passing road ID
             val action = RoadsFragmentDirections
                 .actionRoadsFragmentToRoadDetailFragment(road.id)
             findNavController().navigate(action)
@@ -81,22 +79,27 @@ class RoadsFragment : Fragment() {
     }
 
     private fun observeRoads() {
+        // Step 1 — observe ALL roads to wire up live score tracking
+        viewModel.roads.observe(viewLifecycleOwner) { roads ->
+            roads.forEach { road ->
+                viewModel.getLiveHealthScore(road)
+                    .observe(viewLifecycleOwner) { score ->
+                        // Feed score into ViewModel so filter can use it
+                        viewModel.updateScore(road.id, score)
+                        // Also update the card visually
+                        adapter.updateHealthScore(road.id, score)
+                    }
+            }
+        }
+
+        // Step 2 — observe filtered list for display
         viewModel.filteredRoads.observe(viewLifecycleOwner) { roads ->
             adapter.submitList(roads)
 
-            // Show / hide empty state
             binding.layoutEmptyState.visibility =
                 if (roads.isEmpty()) View.VISIBLE else View.GONE
             binding.rvRoads.visibility =
                 if (roads.isEmpty()) View.GONE else View.VISIBLE
-
-            // Observe live health score for each road
-            roads.forEach { road ->
-                viewModel.getLiveHealthScore(road)
-                    .observe(viewLifecycleOwner) { score ->
-                        adapter.updateHealthScore(road.id, score)
-                    }
-            }
         }
     }
 

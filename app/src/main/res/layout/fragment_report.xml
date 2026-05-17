@@ -33,13 +33,16 @@
             android:hint="Select Road *"
             app:boxStrokeColor="@color/colorPrimary"
             android:layout_marginBottom="16dp">
+
             <AutoCompleteTextView
                 android:id="@+id/actvRoad"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="none"
                 android:focusable="false"
+                android:textColor="@color/colorTextPrimary"
                 android:paddingVertical="14dp"/>
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Damage Type -->
@@ -111,7 +114,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Please select a damage type"
-            android:textColor="#C0392B"
+            android:textColor="@color/colorHealthDanger"
             android:textSize="12sp"
             android:visibility="gone"
             android:layout_marginBottom="12dp"/>
@@ -128,7 +131,7 @@
             android:padding="8dp"
             android:layout_marginBottom="10dp"/>
 
-        <!-- Photo preview (hidden until photo taken) -->
+        <!-- Photo preview -->
         <ImageView
             android:id="@+id/ivPhotoPreview"
             android:layout_width="match_parent"
@@ -180,7 +183,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:text="Photo is required"
-            android:textColor="#C0392B"
+            android:textColor="@color/colorHealthDanger"
             android:textSize="12sp"
             android:visibility="gone"
             android:layout_marginBottom="12dp"/>
@@ -212,6 +215,7 @@
                 android:background="@color/colorSecondaryLight"
                 android:padding="10dp"
                 android:layout_marginEnd="8dp">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -219,6 +223,7 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:textColor="@color/colorSecondary"/>
+
                 <TextView
                     android:id="@+id/tvGpsStatus"
                     android:layout_width="wrap_content"
@@ -227,6 +232,7 @@
                     android:textSize="11sp"
                     android:textColor="@color/colorTextSecondary"
                     android:layout_marginTop="2dp"/>
+
             </LinearLayout>
 
             <!-- Timestamp Tag -->
@@ -237,6 +243,7 @@
                 android:orientation="vertical"
                 android:background="@color/colorPrimaryLight"
                 android:padding="10dp">
+
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
@@ -244,6 +251,7 @@
                     android:textSize="11sp"
                     android:textStyle="bold"
                     android:textColor="@color/colorPrimary"/>
+
                 <TextView
                     android:id="@+id/tvTimestamp"
                     android:layout_width="wrap_content"
@@ -252,6 +260,7 @@
                     android:textSize="11sp"
                     android:textColor="@color/colorTextSecondary"
                     android:layout_marginTop="2dp"/>
+
             </LinearLayout>
 
         </LinearLayout>
@@ -265,6 +274,7 @@
             android:hint="Describe the damage (optional)"
             app:boxStrokeColor="@color/colorPrimary"
             android:layout_marginBottom="24dp">
+
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etDescription"
                 android:layout_width="match_parent"
@@ -272,7 +282,9 @@
                 android:inputType="textMultiLine"
                 android:minLines="3"
                 android:maxLines="5"
-                android:gravity="top"/>
+                android:gravity="top"
+                android:textColor="@color/colorTextPrimary"/>
+
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Submit Button -->
@@ -288,4 +300,5 @@
             android:layout_marginBottom="16dp"/>
 
     </LinearLayout>
+
 </ScrollView>

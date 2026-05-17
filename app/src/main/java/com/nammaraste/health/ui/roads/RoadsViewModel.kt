@@ -4,48 +4,59 @@ import androidx.lifecycle.*
 import com.nammaraste.health.data.local.entity.Road
 import com.nammaraste.health.data.repository.RoadRepository
 import com.nammaraste.health.util.HealthCalculator
-import kotlinx.coroutines.launch
 
 class RoadsViewModel(private val repository: RoadRepository) : ViewModel() {
 
-    // Holds the current search text
+    // Search query
     private val _searchQuery = MutableLiveData("")
-    val searchQuery: LiveData<String> = _searchQuery
 
-    // All roads from DB — switches between search and full list
+    // Roads from DB — switches between search and full list
     val roads: LiveData<List<Road>> = _searchQuery.switchMap { query ->
         if (query.isBlank()) repository.getAllRoads()
         else repository.searchRoads(query)
     }
 
-    // Active filter chip: "All", "Good", "At Risk", "Critical"
+    // Active filter
     private val _activeFilter = MutableLiveData("All")
 
-    // Filtered roads — combines DB result + chip filter
+    // Live scores map — roadId → live health score
+    private val _liveScores = MutableLiveData<Map<Int, Int>>(emptyMap())
+
+    // Final filtered list — uses LIVE scores for filtering
     val filteredRoads: LiveData<List<Road>> = MediatorLiveData<List<Road>>().apply {
         fun update() {
-            val roadList = roads.value ?: return
+            val roadList = roads.value        ?: return
             val filter   = _activeFilter.value ?: "All"
+            val scores   = _liveScores.value   ?: emptyMap()
+
             value = if (filter == "All") {
                 roadList
             } else {
                 roadList.filter { road ->
-                    // We need report count to calculate score
-                    // For now filter by baseHealthScore
-                    // (will be dynamic once we have report counts)
-                    val label = HealthCalculator.getStatusLabel(road.baseHealthScore)
+                    // Use LIVE score, fall back to base if not loaded yet
+                    val liveScore = scores[road.id] ?: road.baseHealthScore
+                    val label = HealthCalculator.getStatusLabel(liveScore)
                     label == filter
                 }
             }
         }
-        addSource(roads)         { update() }
-        addSource(_activeFilter) { update() }
+        addSource(roads)        { update() }
+        addSource(_activeFilter){ update() }
+        addSource(_liveScores)  { update() }
     }
 
     fun setSearchQuery(query: String) { _searchQuery.value = query }
     fun setFilter(filter: String)     { _activeFilter.value = filter }
 
-    // Calculate live health score for a road
+    // Called by fragment when live score arrives for a road
+    fun updateScore(roadId: Int, score: Int) {
+        val current = _liveScores.value?.toMutableMap() ?: mutableMapOf()
+        if (current[roadId] != score) {
+            current[roadId] = score
+            _liveScores.value = current
+        }
+    }
+
     fun getLiveHealthScore(road: Road): LiveData<Int> =
         repository.getLiveHealthScore(road)
 }

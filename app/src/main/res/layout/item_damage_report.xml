@@ -6,7 +6,8 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="10dp"
     app:cardCornerRadius="10dp"
-    app:cardElevation="2dp">
+    app:cardElevation="2dp"
+    app:cardBackgroundColor="@color/colorSurface">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -56,7 +57,7 @@
             android:textColor="@color/colorTextSecondary"
             android:layout_marginBottom="6dp"/>
 
-        <!-- GPS + Timestamp row -->
+        <!-- GPS + Timestamp -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -82,7 +83,7 @@
 
         </LinearLayout>
 
-        <!-- Photo thumbnail (if exists) -->
+        <!-- Photo thumbnail -->
         <ImageView
             android:id="@+id/ivDamagePhoto"
             android:layout_width="match_parent"
@@ -92,7 +93,7 @@
             android:layout_marginBottom="10dp"
             android:background="@color/colorBorder"/>
 
-        <!-- Mark as repaired button — hidden when resolved -->
+        <!-- Mark as repaired button -->
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnMarkRepaired"
             android:layout_width="match_parent"
@@ -103,5 +104,4 @@
             android:textColor="@color/colorOnPrimary"/>
 
     </LinearLayout>
-
 </com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- These OVERRIDE light mode values when dark mode is active -->
+    <color name="colorSurface">#1E1E1E</color>
+    <color name="colorBackground">#121212</color>
+    <color name="colorTextPrimary">#F5F5F5</color>
+    <color name="colorTextSecondary">#AAAAAA</color>
+    <color name="colorBorder">#333333</color>
+    <color name="colorPrimaryLight">#1A3D2A</color>
+    <color name="colorSecondaryLight">#3D2E00</color>
+    <color name="colorHealthGoodLight">#1A3D2A</color>
+    <color name="colorHealthWarnLight">#3D2800</color>
+    <color name="colorHealthDangerLight">#3D1010</color>
+</resources>

@@ -23,14 +23,16 @@
             android:hint="Search roads, districts, talukas..."
             app:startIconDrawable="@android:drawable/ic_menu_search"
             app:boxStrokeColor="@color/colorPrimary"
-            app:boxBackgroundColor="@color/colorSurface">
+            app:boxBackgroundColor="@color/colorSurface"
+            app:hintTextColor="@color/colorTextSecondary">
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/etSearch"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:inputType="text"
                 android:imeOptions="actionSearch"
-                android:maxLines="1"/>
+                android:maxLines="1"
+                android:textColor="@color/colorTextPrimary"/>
         </com.google.android.material.textfield.TextInputLayout>
 
         <!-- Filter chips -->
@@ -55,6 +57,7 @@
                     android:layout_height="wrap_content"
                     android:text="All"
                     android:checked="true"
+                    android:textColor="@color/colorTextPrimary"
                     app:chipBackgroundColor="@color/chip_bg_selector"
                     app:chipStrokeColor="@color/colorPrimary"
                     app:chipStrokeWidth="1dp"/>
@@ -65,6 +68,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Good"
+                    android:textColor="@color/colorTextPrimary"
                     app:chipBackgroundColor="@color/chip_bg_selector"
                     app:chipStrokeColor="@color/colorHealthGood"
                     app:chipStrokeWidth="1dp"/>
@@ -75,6 +79,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="At Risk"
+                    android:textColor="@color/colorTextPrimary"
                     app:chipBackgroundColor="@color/chip_bg_selector"
                     app:chipStrokeColor="@color/colorHealthWarn"
                     app:chipStrokeWidth="1dp"/>
@@ -85,6 +90,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Critical"
+                    android:textColor="@color/colorTextPrimary"
                     app:chipBackgroundColor="@color/chip_bg_selector"
                     app:chipStrokeColor="@color/colorHealthDanger"
                     app:chipStrokeWidth="1dp"/>
@@ -139,7 +145,7 @@
 
     </LinearLayout>
 
-    <!-- FAB — Add New Road -->
+    <!-- FAB -->
     <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
         android:id="@+id/fabAddRoad"
         android:layout_width="wrap_content"
@@ -150,7 +156,6 @@
         android:textColor="@color/colorOnPrimary"
         app:icon="@android:drawable/ic_input_add"
         app:iconTint="@color/colorOnPrimary"
-        app:backgroundTint="@color/colorPrimary"
-        app:layout_anchorGravity="bottom|end"/>
+        app:backgroundTint="@color/colorPrimary"/>
 
 </androidx.coordinatorlayout.widget.CoordinatorLayout>
